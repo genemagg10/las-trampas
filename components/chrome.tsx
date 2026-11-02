@@ -12,31 +12,44 @@ export async function SiteHeader() {
     <header className="site-header">
       <div className="wrap header-row">
         <Wordmark />
-        <MenuToggle>
-          {publicNav.map(([href, label]) => (
-            <Link key={href} href={href}>
-              {label}
-            </Link>
-          ))}
-          {signedIn
-            ? memberNav.slice(0, 4).map(([href, label]) => (
+        <MenuToggle
+          action={
+            signedIn ? (
+              <Link className="btn secondary" href="/home">
+                My summer
+              </Link>
+            ) : (
+              <Link className="btn" href="/login" aria-label="Member sign in">
+                <span className="cta-long">Member sign in</span>
+                <span className="cta-short" aria-hidden>Sign in</span>
+              </Link>
+            )
+          }
+        >
+          <div className="nav-group">
+            <p className="nav-label">The club</p>
+            {publicNav.map(([href, label]) => (
+              <Link key={href} href={href}>
+                {label}
+              </Link>
+            ))}
+          </div>
+          {signedIn ? (
+            <div className="nav-group">
+              <p className="nav-label">Members</p>
+              {memberNav.map(([href, label]) => (
                 <Link key={href} href={href}>
                   {label}
                 </Link>
-              ))
-            : null}
-          {viewer.isBoard ? <Link href="/admin">Admin</Link> : null}
-          {signedIn ? (
-            <form action="/auth/signout" method="post">
-              <button className="btn secondary" type="submit">
-                Sign out
-              </button>
-            </form>
-          ) : (
-            <Link className="btn" href="/login">
-              Member sign in
-            </Link>
-          )}
+              ))}
+              {viewer.isBoard ? <Link href="/admin">Admin</Link> : null}
+              <form action="/auth/signout" method="post">
+                <button className="btn secondary" type="submit">
+                  Sign out
+                </button>
+              </form>
+            </div>
+          ) : null}
         </MenuToggle>
       </div>
     </header>
